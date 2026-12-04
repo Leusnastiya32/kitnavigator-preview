@@ -21,10 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>window.__errs=[];addEventListener("error",function(e){window.__errs.push((e.message||"resource")+(e.target&&e.target.src?" "+e.target.src.split("/").pop():""));},true);</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="preload" href="assets/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Onest, лицензия SIL Open Font License 1.1; файлы лежат на самом сайте */
+@font-face{font-family:'Onest';font-style:normal;font-weight:300 800;font-display:swap;src:url(assets/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Onest';font-style:normal;font-weight:300 800;font-display:swap;src:url(assets/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+</style>
 <style>
 :root{
   --milk:#f4efe6; --milk-2:#ece5d8; --navy:#0d2a4f; --navy-deep:#081a33;
@@ -1307,6 +1310,40 @@ input,textarea,select,button{font-family:inherit}
   .trust[data-logos="3"] .exp-clients ul.logos li{height:90px}
   .trust[data-logos="3"] .logos img{height:calc(var(--h) * .86)}
 }
+
+/* ===== v48: длинное название консультаций: крупно главное, уточнение строкой поменьше ===== */
+.wd[data-view="3"] .wd-sub{display:block;margin-top:8px;font-size:.62em;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:#ffd98a}
+@media (min-width:981px){.wd[data-view="3"] .wd-item:last-child .wd-more{width:min(720px,calc(100% - 64px))}}
+
+/* ===== v49: ссылки на документы у формы и в подвале ===== */
+.fin-agree a{color:#f4efe6;text-decoration:underline;text-underline-offset:3px}
+.fin-legal{order:4;flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;font-size:12px;line-height:1.4}
+.fin-legal a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){.fin-legal{justify-content:center}}
+/* на низком телефоне фото чуть меньше, чтобы длинный текст проекта и кнопка помещались */
+@media (max-width:760px) and (max-height:680px){.pj[data-pj="1"] .pj-big{max-height:24svh}}
+
+/* ===== v50: скрытое поле против роботов ===== */
+.fin-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* ===== v51: бледный текст на картинках. Сами фотографии не меняются, фон темнее только под надписями ===== */
+@media (min-width:981px){
+  .hero-bg::before{content:'';position:absolute;inset:0;z-index:1;background:radial-gradient(40% 38% at 28% 43%,rgba(8,26,51,.62),rgba(8,26,51,.46) 55%,transparent 100%)}
+}
+/* небо под заголовком «Нам доверяют» остаётся синим чуть дольше, без отдельного пятна */
+.dawn .trust{background:url(assets/dawn-hills.webp) center bottom/100% auto no-repeat,
+  linear-gradient(180deg,rgba(29,51,92,0) 0,#1d335c 66px,#364c7b 112px,#977a94 168px,#d29293 232px,#e99d8c 320px,#f89d7c calc(100% - 20vw))}
+@media (max-width:980px){.dawn .trust{background:url(assets/dawn-hills.webp) 80% bottom/auto 250px no-repeat,
+  linear-gradient(180deg,rgba(29,51,92,0) 0,#1d335c 58px,#364c7b 106px,#977a94 164px,#d29293 228px,#e99d8c 345px,#f89d7c calc(100% - 190px))}}
+.trust h2 em{color:#ff8793}
+@media (max-width:760px){
+  .pj-back::after{background:radial-gradient(46% 34% at 6% 100%,rgba(200,16,46,.2),transparent 72%),radial-gradient(52% 40% at 96% 96%,rgba(226,162,78,.17),transparent 72%),linear-gradient(180deg,#081a33 0,rgba(8,26,51,.7) 64px,rgba(8,26,51,.66) 112px,rgba(8,26,51,.06) 170px,rgba(8,26,51,.1) 52%,rgba(8,26,51,.4) 76%,rgba(8,26,51,.66) 100%)}
+}
+@media (max-width:980px){
+  .fin .fin-bg{background:linear-gradient(180deg,#0d2a4f 0%,rgba(8,26,51,.78) 130px,rgba(8,26,51,.77) 52%,#081a33 100%),url(assets/hero-sunrise-last.webp) 56% 50%/cover no-repeat}
+  .fin-tiles i{background:linear-gradient(180deg,#0d2a4f 0%,rgba(8,26,51,.78) 130px,rgba(8,26,51,.77) 52%,#081a33 100%) var(--tx) var(--ty)/var(--W) var(--H) no-repeat,linear-gradient(90deg,rgba(8,26,51,.84) 0%,rgba(8,26,51,.62) 45%,rgba(8,26,51,.34) 100%) var(--tx) var(--ty)/var(--W) var(--H) no-repeat,url(assets/hero-sunrise-last.webp) var(--px) var(--py)/var(--bw) var(--bh) no-repeat}
+  .fin h2 em{color:#ff8793}
+}
 </style>
 </head>
 <body>
@@ -1318,6 +1355,32 @@ input,textarea,select,button{font-family:inherit}
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
+  <!--
+  Значок whale-tail (знак в логотипе и в значке вкладки): набор Keyline Icons,
+  https://github.com/keyline-icons/keyline-icons
+
+  MIT License
+
+  Copyright (c) 2026 Keyline Icons
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+  -->
   <symbol id="i-whale-tail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.5 14L8.9134 12.39C8.9709 12.16 9 11.93 9 11.7C9 10.71 8.4652 9.79 7.5913 9.28L6.5 8.64C4.949 7.73 4 6.1 4 4.34V3.49C4 3.05 4.545 2.83 4.8638 3.15L4.9393 3.22C5.6185 3.88 6.5396 4.25 7.5 4.25C8.4604 4.25 9.3815 4.62 10.0607 5.29L12 7.18M15.5 14.5L15.0584 12.35C15.0196 12.16 15 11.96 15 11.77C15 10.74 15.5541 9.78 16.4597 9.25L17.5 8.65C19.051 7.74 20 6.1 20 4.34V3.49C20 3.05 19.455 2.83 19.1362 3.15L19.0607 3.22C18.3815 3.88 17.4604 4.25 16.5 4.25C15.5396 4.25 14.6185 4.63 13.9393 5.29L12 7.18M2 14.5C2.9123 13.54 4.1772 13 5.5 13C6.8228 13 8.0877 13.54 9 14.5C9.9123 15.46 11.1772 16 12.5 16C13.8228 16 15.0877 15.46 16 14.5C16.9123 13.54 18.1772 13 19.5 13C20.4 13 21.3 13.25 22 13.7M2 19.5C2.9123 18.54 4.1772 18 5.5 18C6.8228 18 8.0877 18.54 9 19.5C9.9123 20.46 11.1772 21 12.5 21C13.8228 21 15.0877 20.46 16 19.5C16.9123 18.54 18.1772 18 19.5 18C20.4 18 21.3 18.25 22 18.7"/></symbol>
   <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12a12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.5.5 0 0 1 .171.325c.016.093.036.306.02.472c-.18 1.898-.962 6.502-1.36 8.627c-.168.9-.499 1.201-.82 1.23c-.696.065-1.225-.46-1.9-.902c-1.056-.693-1.653-1.124-2.678-1.8c-1.185-.78-.417-1.21.258-1.91c.177-.184 3.247-2.977 3.307-3.23c.007-.032.014-.15-.056-.212s-.174-.041-.249-.024q-.159.037-5.061 3.345q-.72.495-1.302.48c-.428-.008-1.252-.241-1.865-.44c-.752-.245-1.349-.374-1.297-.789q.04-.324.893-.663q5.247-2.286 6.998-3.014c3.332-1.386 4.025-1.627 4.476-1.635"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967c-.273-.099-.471-.148-.67.15c-.197.297-.767.966-.94 1.164c-.173.199-.347.223-.644.075c-.297-.15-1.255-.463-2.39-1.475c-.883-.788-1.48-1.761-1.653-2.059c-.173-.297-.018-.458.13-.606c.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372c-.272.297-1.04 1.016-1.04 2.479c0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625c.712.227 1.36.195 1.871.118c.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214l-3.741.982l.998-3.648l-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884c2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></symbol>
@@ -1429,9 +1492,9 @@ input,textarea,select,button{font-family:inherit}
         <img class="wd-photo" src="assets/sv-training.webp" alt="" width="1536" height="1024" decoding="async">
         <h3 class="wd-h"><button type="button" class="wd-name" id="wd-b5" aria-controls="wd-m5" aria-expanded="false"><span>Консультации и тренинги</span></button></h3>
         <div class="wd-more" id="wd-m5" role="region" aria-labelledby="wd-b5">
-          <p class="wd-big" aria-hidden="true">Консультации и тренинги</p>
-          <ul><li>Деловой протокол и китайская деловая культура</li><li>Подготовка сотрудников к переговорам</li><li>Практическое обучение</li></ul>
-          <a class="btn btn-red btn-sm" href="#contacts" data-topic="Интересует услуга: консультации и тренинги">Обсудить задачу <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <p class="wd-big">Консультации и&nbsp;корпоративные тренинги <span class="wd-sub">по&nbsp;работе с&nbsp;китайскими партнёрами</span></p>
+          <ul><li>Консультация: как вести себя с&nbsp;китайцами в&nbsp;вашей ситуации</li><li>Тренинг для команды перед переговорами или поездкой</li><li>Деловой этикет, общение и&nbsp;ведение переговоров</li></ul>
+          <a class="btn btn-red btn-sm" href="#contacts" data-topic="Интересует услуга: консультация или корпоративный тренинг">Обсудить задачу <svg class="ico"><use href="#i-arrow"/></svg></a>
         </div>
         <i class="wd-bar" aria-hidden="true"></i>
       </li>
@@ -1463,12 +1526,12 @@ input,textarea,select,button{font-family:inherit}
         <button type="button" class="pj-shot" aria-label="Проект: Встречи автопредприятий двух стран">
           <span class="pj-pic"><img src="assets/pj-b2b.webp" alt="Переговоры за круглым столом на встрече в Китае" width="1400" height="1050" loading="lazy" decoding="async" draggable="false"></span>
           <i class="pj-bar" aria-hidden="true"></i>
-          <span class="pj-label" aria-hidden="true">Встречи B2B</span>
+          <span class="pj-label" aria-hidden="true">Деловые встречи</span>
         </button>
         <div class="pj-info">
-          <p class="pj-tag">Встречи B2B</p>
+          <p class="pj-tag">Деловые встречи</p>
           <h3>Встречи автопредприятий двух стран</h3>
-          <p class="pj-text">Организовали деловую встречу китайских и российских предприятий автомобильной сферы и провели переговоры.</p>
+          <p class="pj-text">Организовали бизнес-миссию под ключ для CADA (Китайской ассоциации автодилеров), в&nbsp;рамках которой провели встречи с&nbsp;потенциальными клиентами, выстроили эффективное взаимодействие между китайско-российскими автомобильными предприятиями напрямую.</p>
           <p class="pj-res">Настроены прямые каналы связи и сотрудничества</p>
           <a class="btn btn-red btn-sm" href="#contacts" data-topic="Хочу обсудить похожую задачу: встречи автопредприятий двух стран">Обсудить похожую задачу <svg class="ico"><use href="#i-arrow"/></svg></a>
         </div>
@@ -1496,26 +1559,12 @@ input,textarea,select,button{font-family:inherit}
         <div class="pj-info">
           <p class="pj-tag">Поставщики</p>
           <h3>Оборудование для парков развлечений</h3>
-          <p class="pj-text">Провели анализ рынка, нашли и проверили поставщиков, организовали посещение заводов. Закупили необходимое оборудование для парка развлечений в Псковской области и под ключ привезли его клиенту.</p>
-          <p class="pj-res">Клиент выбрал основного поставщика и двух запасных</p>
+          <p class="pj-text">Нашли поставщиков необходимого оборудования в&nbsp;Китае, провели их проверку, организовали деловую поездку по заводам и&nbsp;фабрикам в&nbsp;Китае, организовали поставку оборудования из Китая.</p>
+          <p class="pj-res">Клиент успешно открыл динопарк в&nbsp;Псковской области</p>
           <a class="btn btn-red btn-sm" href="#contacts" data-topic="Хочу обсудить похожую задачу: оборудование для парков развлечений">Обсудить похожую задачу <svg class="ico"><use href="#i-arrow"/></svg></a>
         </div>
       </li>
-      <li class="pj-item" style="--pos:50% 45%;--k:4">
-        <button type="button" class="pj-shot" aria-label="Проект: Тренинги по работе с китайскими поставщиками">
-          <span class="pj-pic"><img src="assets/pj-training.webp" alt="Занятие с презентацией для участников за общим столом" width="1400" height="1050" loading="lazy" decoding="async" draggable="false"></span>
-          <i class="pj-bar" aria-hidden="true"></i>
-          <span class="pj-label" aria-hidden="true">Обучение</span>
-        </button>
-        <div class="pj-info">
-          <p class="pj-tag">Обучение</p>
-          <h3>Тренинги по работе с китайскими поставщиками</h3>
-          <p class="pj-text">Проведение тренингов по эффективной работе с китайскими поставщиками.</p>
-          
-          <a class="btn btn-red btn-sm" href="#contacts" data-topic="Хочу обсудить похожую задачу: тренинги по работе с китайскими поставщиками">Обсудить похожую задачу <svg class="ico"><use href="#i-arrow"/></svg></a>
-        </div>
-      </li>
-      <li class="pj-item" style="--pos:50% 30%;--k:5">
+      <li class="pj-item" style="--pos:50% 30%;--k:4">
         <button type="button" class="pj-shot" aria-label="Проект: Поиск партнёров в медицинских исследованиях">
           <span class="pj-pic"><img src="assets/pj-research.webp" alt="Обсуждение материалов у стенда медицинского оборудования" width="1400" height="1050" loading="lazy" decoding="async" draggable="false"></span>
           <i class="pj-bar" aria-hidden="true"></i>
@@ -1781,16 +1830,17 @@ input,textarea,select,button{font-family:inherit}
     </div>
     <form id="leadForm" class="fin-form">
       <h3>Оставить заявку</h3>
-      <div class="fin-f"><label for="n">Ваше имя</label><input id="n" name="name" autocomplete="name" required aria-describedby="n-err"><p class="fin-err" id="n-err" hidden></p></div>
-      <div class="fin-f"><label for="c">Телефон или email</label><input id="c" name="contact" required aria-describedby="c-err"><p class="fin-err" id="c-err" hidden></p></div>
-      <div class="fin-f"><label for="m">Коротко о задаче</label><textarea id="m" name="task" rows="3" placeholder="Например: найти производителя оборудования"></textarea></div>
-      <label class="fin-agree"><input type="checkbox" id="agree" required aria-describedby="agree-err"><span>Даю согласие на обработку персональных данных</span></label>
+      <input class="fin-hp" type="text" name="kn_extra" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="fin-f"><label for="n">Ваше имя</label><input id="n" name="name" maxlength="100" autocomplete="name" required aria-describedby="n-err"><p class="fin-err" id="n-err" hidden></p></div>
+      <div class="fin-f"><label for="c">Телефон или эл. почта</label><input id="c" name="contact" maxlength="100" required aria-describedby="c-err"><p class="fin-err" id="c-err" hidden></p></div>
+      <div class="fin-f"><label for="m">Коротко о задаче</label><textarea id="m" name="task" maxlength="2000" rows="3" placeholder="Например: найти производителя оборудования"></textarea></div>
+      <label class="fin-agree"><input type="checkbox" id="agree" name="agree" required aria-describedby="agree-err"><span>Даю <a href="consent.html" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a>. <a href="privacy.html" target="_blank" rel="noopener">Политика обработки</a></span></label>
       <p class="fin-err" id="agree-err" hidden></p>
       <button class="btn btn-red" type="submit">Отправить заявку <svg class="ico"><use href="#i-arrow"/></svg></button>
       <div class="thanks" id="thanks" role="status"></div>
     </form>
   </div>
-    <div class="fin-low"><a href="#top" class="logo" aria-label="КитНавигатор, наверх"><span class="mark" aria-hidden="true"><svg><use href="#i-whale-tail"/></svg></span><b>Кит<span>Навигатор</span></b></a><span>КитНавигатор, 2026. Все права защищены. Сделано с&nbsp;заботой о&nbsp;вашем успехе!</span><a class="fin-top" href="#top">Наверх&nbsp;↑</a></div>
+    <div class="fin-low"><a href="#top" class="logo" aria-label="КитНавигатор, наверх"><span class="mark" aria-hidden="true"><svg><use href="#i-whale-tail"/></svg></span><b>Кит<span>Навигатор</span></b></a><span>КитНавигатор, 2026. Все права защищены. Сделано с&nbsp;заботой о&nbsp;вашем успехе!</span><a class="fin-top" href="#top">Наверх&nbsp;↑</a><p class="fin-legal"><span>Наименование, ИНН, ОГРН и&nbsp;режим работы добавим перед запуском</span><a href="privacy.html">Политика обработки персональных данных</a><a href="consent.html">Согласие на обработку данных</a></p></div>
   </div>
 </footer>
 
@@ -1937,11 +1987,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     [document.getElementById('n'), el=>el.value.trim()?'':'Напишите, как к вам обращаться.'],
     [document.getElementById('c'), el=>{
       const v=el.value.trim();
-      if(!v) return 'Оставьте телефон или email, чтобы мы могли ответить.';
+      if(!v) return 'Оставьте телефон или адрес почты, чтобы мы могли ответить.';
       const mail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
       const digits=v.replace(/\D/g,'').length;
       const phone=/^\+?[\d\s()\-]+$/.test(v)&&digits>=10&&digits<=15;
-      return mail||phone?'':'Проверьте: нужен телефон не короче 10 цифр или email вида name@company.ru.';
+      return mail||phone?'':'Проверьте: нужен телефон не короче 10 цифр или адрес почты вида name@company.ru.';
     }],
     [document.getElementById('agree'), el=>el.checked?'':'Отметьте согласие, без него заявку не принять.']
   ];
@@ -1963,25 +2013,30 @@ document.addEventListener('DOMContentLoaded',()=>{
       first.focus({preventScroll:true}); first.scrollIntoView({block:'center'});     // поле не прячется под шапкой
       return;
     }
-    thanks.style.display='block';
-    thanks.innerHTML='Это пробная версия сайта: заявка не отправлена. Позвоните <a href="tel:+79240102520">+7&nbsp;924&nbsp;010-25-20</a> или напишите на <a href="mailto:info@kitnavigator.ru">info@kitnavigator.ru</a>.';
+    send();
   });
 
-  if(reduce||!window.gsap){
-    document.querySelectorAll('[data-count]').forEach(e=>e.textContent=e.dataset.count+(e.dataset.suffix||''));
-    return;
+  // отправка заявки: приёмник send.php работает только на хостинге с PHP
+  const sendBtn=leadForm.querySelector('[type=submit]');
+  const say=html=>{ thanks.style.display='block'; thanks.innerHTML=html; };
+  let sending=false;
+  async function send(){
+    if(sending) return;
+    sending=true; sendBtn.disabled=true; say('Отправляем…');
+    try{
+      // сначала спрашиваем, готов ли приёмник: пока его нет, имя и телефон никуда не передаются
+      const ping=await fetch('send.php',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+      if(!(await ping.json()).ready) throw 0;
+      const res=await fetch('send.php',{method:'POST',body:new FormData(leadForm),signal:AbortSignal.timeout(30000)});
+      if(!(await res.json()).ok) throw 0;
+      leadForm.reset();
+      say('Спасибо! Заявка отправлена, мы свяжемся с вами.');
+    }catch(err){
+      say('Заявка не отправлена. Позвоните <a href="tel:+79240102520">+7&nbsp;924&nbsp;010-25-20</a> или напишите на <a href="mailto:info@kitnavigator.ru">info@kitnavigator.ru</a>.');
+    }
+    sending=false; sendBtn.disabled=false;
   }
 
-  gsap.registerPlugin(ScrollTrigger);
-
-  // счётчики
-  document.querySelectorAll('[data-count]').forEach(el=>{
-    const o={v:0},s=el.dataset.suffix||'';
-    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:()=>gsap.to(o,{v:+el.dataset.count,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)+s})});
-  });
-
-
-  addEventListener('load',()=>ScrollTrigger.refresh());
 
 
 });
