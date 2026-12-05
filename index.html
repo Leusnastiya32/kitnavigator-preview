@@ -1362,6 +1362,20 @@ input,textarea,select,button{font-family:inherit}
   .wd-arr:active{background:#c8102e;border-color:#c8102e}
   .wd-arr:focus-visible{outline:2px solid #e2c27e;outline-offset:3px}
 }
+
+/* ===== v63: стрелки на компьютере внизу справа, на высоте кнопки «Обсудить задачу» ===== */
+@media (min-width:981px){
+  .wd[data-view="3"] .wd-arrows{position:absolute;z-index:3;display:flex;gap:8px;right:max(32px,calc(50% - 568px));bottom:156px}
+  .wd-arr{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border:1px solid rgba(244,239,230,.7);border-radius:50%;background:rgba(8,26,51,.66);color:#fffaf1;cursor:pointer;transition:background .25s,border-color .25s}
+  .wd-arr svg{width:24px;height:24px}
+  .wd-arr:hover{background:#c8102e;border-color:#c8102e}
+  .wd-arr:focus-visible{outline:2px solid #e2c27e;outline-offset:3px}
+  /* у последней услуги текст прижат вправо: её кнопка встаёт левее стрелок */
+  .wd[data-view="3"] .wd-item:last-child .wd-more>.btn{margin-right:124px}
+}
+@media (min-width:981px) and (max-height:780px){.wd[data-view="3"] .wd-arrows{bottom:136px}}
+@media (min-width:981px) and (max-width:1100px){.wd[data-view="3"] .wd-arrows{bottom:178px}}
+@media (min-width:981px) and (max-width:1100px) and (max-height:780px){.wd[data-view="3"] .wd-arrows{bottom:156px}}
 </style>
 </head>
 <body>
