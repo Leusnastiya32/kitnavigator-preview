@@ -16,7 +16,7 @@
 <meta property="og:title" content="КитНавигатор: поиск поставщиков и сопровождение бизнеса в Китае">
 <meta property="og:description" content="Находим производителей в Китае, ведём переговоры, организуем поездки и поставки.">
 <meta property="og:url" content="https://leusnastiya32.github.io/kitnavigator-preview/">
-<meta property="og:image" content="https://leusnastiya32.github.io/kitnavigator-preview/assets/og-cover-2.jpg">
+<meta property="og:image" content="https://leusnastiya32.github.io/kitnavigator-preview/assets/og-cover-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -1352,6 +1352,16 @@ input,textarea,select,button{font-family:inherit}
 /* ===== v54: текст о Людмиле по строкам ===== */
 .lm-about span{display:block;margin-top:6px;text-wrap:pretty}
 .lm-about span:first-child{margin-top:0}
+
+/* ===== стрелки в услугах на телефоне и планшете: в одной строке с «Обсудить задачу» ===== */
+.wd-arrows{display:none}
+@media (max-width:980px){
+  .wd[data-view="3"] .wd-arrows{position:absolute;z-index:3;display:flex;align-items:center;right:20px;bottom:220px;gap:4px}
+  .wd-arr{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:1px solid rgba(244,239,230,.7);border-radius:50%;background:rgba(8,26,51,.66);color:#fffaf1;cursor:pointer;touch-action:manipulation}
+  .wd-arr svg{width:24px;height:24px}
+  .wd-arr:active{background:#c8102e;border-color:#c8102e}
+  .wd-arr:focus-visible{outline:2px solid #e2c27e;outline-offset:3px}
+}
 </style>
 </head>
 <body>
@@ -1361,6 +1371,8 @@ input,textarea,select,button{font-family:inherit}
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 6L6 18M6 6l12 12"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><rect width="5" height="18" x="14" y="3" rx="1"/><rect width="5" height="18" x="5" y="3" rx="1"/></g></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10M7 17L17 7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/></symbol>
   <!--
@@ -1419,7 +1431,7 @@ input,textarea,select,button{font-family:inherit}
 
 <!-- Главный экран -->
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-sunrise-first.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-dusk.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></div>
   <div class="wrap">
     <div>
       <h1 data-in style="--d:.15s">
@@ -1443,7 +1455,7 @@ input,textarea,select,button{font-family:inherit}
 
 <!-- Услуги -->
 <section class="wd" id="services" data-view="3">
-  <div class="wrap wd-head"><h2>Чем мы <em>занимаемся</em></h2></div>
+  <div class="wrap wd-head"><h2>Наши <em>услуги</em></h2></div>
   <div class="wd-stage">
     <ul class="wd-list">
       <li class="wd-item on" style="--k:0">
@@ -1507,6 +1519,7 @@ input,textarea,select,button{font-family:inherit}
         <i class="wd-bar" aria-hidden="true"></i>
       </li>
     </ul>
+    <div class="wd-arrows"><button type="button" class="wd-arr" data-step="-1" aria-label="Предыдущая услуга"><svg aria-hidden="true"><use href="#i-chev-l"/></svg></button><button type="button" class="wd-arr" data-step="1" aria-label="Следующая услуга"><svg aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
   </div>
 </section>
 
@@ -1810,7 +1823,7 @@ input,textarea,select,button{font-family:inherit}
 <section class="trust" id="trust" data-logos="3" aria-labelledby="trustTitle">
     <div class="exp-clients">
       <h2 id="trustTitle">Нам <em>доверяют</em></h2>
-      <ul class="logos"><li class="l-cosmos"><img src="assets/logo-cosmos.png" alt="COSMOS Hotel Group" style="--h:50px" decoding="async"></li><li class="l-rzd"><img src="assets/logo-rzd.png" alt="РЖД" style="--h:52px" decoding="async"></li><li class="l-rosatom"><img src="assets/logo-rosatom.png" alt="Росатом" style="--h:60px" decoding="async"></li><li class="l-kaspersky"><img src="assets/logo-kaspersky.png" alt="Лаборатория Касперского" style="--h:34px" decoding="async"></li><li class="l-delrus"><img src="assets/logo-delrus.png" alt="Ассоциация «Дельрус»" style="--h:54px" decoding="async"></li><li class="l-sechenov"><img src="assets/logo-sechenov.png" alt="Сеченовский университет" style="--h:98px" decoding="async"></li><li class="l-expocentr"><img src="assets/logo-expocentr.png" alt="Экспоцентр" style="--h:90px" decoding="async"></li><li class="l-road"><img src="assets/logo-road.png" alt="РОАД" style="--h:52px" decoding="async"></li><li class="l-cada"><img src="assets/logo-cada.png" alt="CADA" style="--h:36px" decoding="async"></li><li class="l-rasto"><img src="assets/logo-rasto.png" alt="РАСТО" style="--h:76px" decoding="async"></li></ul>
+      <ul class="logos"><li class="l-cosmos"><img src="assets/logo-cosmos.png" alt="COSMOS Hotel Group" style="--h:50px" decoding="async"></li><li class="l-rzd"><img src="assets/logo-rzd.png" alt="РЖД" style="--h:52px" decoding="async"></li><li class="l-dino"><img src="assets/logo-dino.png" alt="Hualong Dino Works" style="--h:82px" decoding="async"></li><li class="l-kaspersky"><img src="assets/logo-kaspersky.png" alt="Лаборатория Касперского" style="--h:34px" decoding="async"></li><li class="l-delrus"><img src="assets/logo-delrus.png" alt="Ассоциация «Дельрус»" style="--h:54px" decoding="async"></li><li class="l-sechenov"><img src="assets/logo-sechenov.png" alt="Сеченовский университет" style="--h:98px" decoding="async"></li><li class="l-expocentr"><img src="assets/logo-expocentr.png" alt="Экспоцентр" style="--h:90px" decoding="async"></li><li class="l-road"><img src="assets/logo-road.png" alt="РОАД" style="--h:52px" decoding="async"></li><li class="l-cada"><img src="assets/logo-cada.png" alt="CADA" style="--h:36px" decoding="async"></li><li class="l-rasto"><img src="assets/logo-rasto.png" alt="РАСТО" style="--h:76px" decoding="async"></li></ul>
     </div>
 </section>
 </div>
@@ -1836,7 +1849,7 @@ input,textarea,select,button{font-family:inherit}
         <div><dt>Адрес</dt><dd>Москва, 3-й Нижнелихоборский проезд</dd></div>
       </dl>
     </div>
-    <form id="leadForm" class="fin-form">
+    <form id="leadForm" class="fin-form" method="post">
       <h3>Оставить заявку</h3>
       <input class="fin-hp" type="text" name="kn_extra" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="fin-f"><label for="n">Ваше имя</label><input id="n" name="name" maxlength="100" autocomplete="name" required aria-describedby="n-err"><p class="fin-err" id="n-err" hidden></p></div>
@@ -1848,7 +1861,7 @@ input,textarea,select,button{font-family:inherit}
       <div class="thanks" id="thanks" role="status"></div>
     </form>
   </div>
-    <div class="fin-low"><a href="#top" class="logo" aria-label="КитНавигатор, наверх"><span class="mark" aria-hidden="true"><svg><use href="#i-whale-tail"/></svg></span><b>Кит<span>Навигатор</span></b></a><span>КитНавигатор, 2026. Все права защищены. Сделано с&nbsp;заботой о&nbsp;вашем успехе!</span><a class="fin-top" href="#top">Наверх&nbsp;↑</a><p class="fin-legal"><span>ИНН 032624203759. Наименование, ОГРН и&nbsp;режим работы добавим перед запуском</span><a href="privacy.html">Политика обработки персональных данных</a><a href="consent.html">Согласие на обработку данных</a></p></div>
+    <div class="fin-low"><a href="#top" class="logo" aria-label="КитНавигатор, наверх"><span class="mark" aria-hidden="true"><svg><use href="#i-whale-tail"/></svg></span><b>Кит<span>Навигатор</span></b></a><span>КитНавигатор, 2026. Все права защищены. Сделано с&nbsp;заботой о&nbsp;вашем успехе!</span><a class="fin-top" href="#top">Наверх&nbsp;↑</a><p class="fin-legal"><span>ИП Усольцева Людмила Витальевна, ИНН&nbsp;032624203759, ОГРНИП&nbsp;324030000025431</span><a href="privacy.html">Политика обработки персональных данных</a><a href="consent.html">Согласие на обработку данных</a></p></div>
   </div>
 </footer>
 
@@ -1932,6 +1945,7 @@ input,textarea,select,button{font-family:inherit}
     items.forEach(function(li,i){ li.classList.toggle('on',i===n); li.querySelector('.wd-name').setAttribute('aria-expanded',String(i===n)); });
     cur=n;
   }
+  [].forEach.call(sec.querySelectorAll('.wd-arr'),function(b){ b.addEventListener('click',function(){ auto=false; syncAuto(); select((cur+Number(b.dataset.step)+items.length)%items.length); }); });
   // услуги листаются сами; после клика пользователя показ больше не перебивает
   function syncAuto(){ sec.classList.toggle('auto',auto&&sec.classList.contains('in')); }
   sec.addEventListener('animationend',function(e){ if(auto&&e.animationName==='wdGrow') select((cur+1)%items.length); });
